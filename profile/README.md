@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-banner-1280x640.png" alt="Systyn Labs: the systems you need" width="100%" />
+<img src="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-labs-banner.png" alt="Systyn Labs. The systems you need. Software for small businesses. Classes for new engineers." width="100%" />
 
 # Systyn Labs
 
 **The systems you need.**
+
+Software for small businesses. Classes for new engineers.
 
 </div>
 
@@ -20,7 +22,7 @@ We have two arms, and each one feeds the other.
 
 Software for small businesses and households, starting in Enugu and growing across Nigeria. Our first customers are shops, chain restaurants and service businesses, and the people who run homes.
 
-**[Ìdílé](https://idile.com.ng)** (Yoruba for "household") is our first product. It keeps a home's bills, due dates, documents and maintenance in one place, reminds you before something lapses, and syncs with your calendar. It is in a private pilot.
+**[Ìdílé](https://idile.com.ng)** · by Systyn Labs. Ìdílé (Yoruba for "household") is our first product. It keeps a home's bills, due dates, documents and maintenance in one place, reminds you before something lapses, and syncs with your calendar. It is in a private pilot.
 
 ### Teach
 
@@ -50,10 +52,19 @@ Go, PostgreSQL and Redis for the service; TypeScript for the dashboard and [API 
 
 ## Why "Systyn"?
 
-Systems-You-Need, said as one word. Our mark is two blocks that fit together; rotate it 180° and it lands on itself. It started as a nod to double-entry bookkeeping, where every debit has its credit, and it has stayed because that is how we like systems to be: parts that fit, and nothing left over.
+Systems-You-Need, said as one word. Our mark is two L-shaped blocks that turn around each other to close a square. Read one way they make an S; read another, they're our two arms, building and teaching, fitting together with nothing left over. It started as a nod to double-entry bookkeeping, where every debit has its credit.
+
+Our colours come from Enugu, where we build: Udi green from the hills around the city, Laterite from its red earth, Nzu from the white kaolin clay of Igbo tradition, and Harmattan gold from the dry-season haze.
 
 ---
 
 <div align="center">
-<sub>Enugu, Nigeria · hello@systynlabs.com</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-labs-logo-reversed.svg" />
+  <img src="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-labs-logo.svg" alt="Systyn Labs" width="180" />
+</picture>
+
+<sub>Enugu, Nigeria · hello@systynlabs.com · #SystynLabs #BuiltInEnugu</sub>
+
 </div>
