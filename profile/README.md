@@ -1,66 +1,59 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-banner-1280x640.png" alt="Systyn Labs — Dedicated virtual accounts, reconciled to the kobo" width="100%" />
+<img src="https://raw.githubusercontent.com/systyn-labs/.github/main/profile/assets/systyn-banner-1280x640.png" alt="Systyn Labs: the systems you need" width="100%" />
 
 # Systyn Labs
 
-**We build the payment plumbing other teams shouldn't have to rebuild.**
-
-`Σ DR = Σ CR`
+**The systems you need.**
 
 </div>
 
 ---
 
-## Who we are
+## What we do
 
-Systyn Labs is a two-engineer infrastructure team building reusable payment primitives for Nigerian fintech. We believe the hard parts of money movement — provisioning, reconciliation, idempotency, edge-case lifecycle handling — should be solved once, rigorously, and consumed as an API.
+Systyn Labs is a software company in Enugu, Nigeria. The name is short for Systems-You-Need: we look for the manual work people put up with every day, often work they can't quite name, and build software that takes it off their hands.
 
-Our work follows three rules:
+We have two arms, and each one feeds the other.
 
-1. **The ledger is the truth.** Every movement is a balanced double-entry posting. Balances are derived, never stored. Corrections are compensating entries — history is never rewritten.
-2. **At-least-once in, exactly-once effect out.** Webhooks get duplicated, services cold-start, networks fail. We design so that none of it can double-post or lose a kobo.
-3. **The API is the product.** Idempotency keys, cursor pagination, RFC 9457 errors, signed webhooks, and docs a stranger can integrate against in under 30 minutes.
+### Build
 
-## 🏗️ Current build — DevCareer × Nomba Hackathon 2026
+Software for small businesses and households, starting in Enugu and growing across Nigeria. Our first customers are shops, chain restaurants and service businesses, and the people who run homes.
 
-**[VaultNUBAN](https://github.com/systyn-labs/vaultnuban)** — Dedicated Virtual Account infrastructure on [Nomba](https://nomba.com), built for the Infrastructure Track.
+**[Ìdílé](https://idile.com.ng)** (Yoruba for "household") is our first product. It keeps a home's bills, due dates, documents and maintenance in one place, reminds you before something lapses, and syncs with your calendar. It is in a private pilot.
 
-Every customer gets a persistent, identity-bound NUBAN. Every inbound transfer is reconciled exactly once — verified by webhook signature, deduplicated, posted to a double-entry ledger, and backstopped by a Transactions-API sweep that recovers anything missed during an outage. Renames, closures, KYC tier changes, and misdirected payments all have explicit, audited paths.
+### Teach
 
-| | |
-|---|---|
-| 🌐 Live API | [vaultnuban.onrender.com](https://vaultnuban.onrender.com) |
-| 🖥️ Dashboard | [vaultnuban-client.pages.dev](https://vaultnuban-client.pages.dev) |
-| 📚 API docs | [vaultnuban-docs.pages.dev](https://vaultnuban-docs.pages.dev) |
+Cohort classes for entry-level engineers and people moving into tech. We teach what we have built and what went wrong along the way, with a focus on the practices that make software secure, reliable and resilient.
 
-### 🔑 Judge access
+## How we work
 
-Sign in with any of the roles below to explore the platform from that perspective.
+1. **Listen first.** We ask before we build.
+2. **Stay out of the way.** Good software is quiet.
+3. **Build to last.** Secure, reliable and resilient by default.
+4. **Teach what we know.** Every build becomes a lesson.
+5. **Start here.** We solve problems we live with, in Africa first.
+6. **Learn from mistakes.** We share them and improve.
 
-| Role | Sign-in URL | Email | Password |
-|---|---|---|---|
-| Admin Operations | [/admin/login](https://vaultnuban-client.pages.dev/admin/login) | `operator@systyn.io` | `Admin1234!` |
-| Tenant Operations | [/login](https://vaultnuban-client.pages.dev/login) | `bisi@acme.io` | `Ops1234!` |
-| Tenant Developer | [/login](https://vaultnuban-client.pages.dev/login) | `ada@acme.io` | `Dev1234!` |
+## Earlier work
 
-**Stack:** Go (core service, webhook ingestor, reconciliation worker) · TypeScript (docs & dashboard) · PostgreSQL (Neon) · Redis (Upstash) · GitHub Actions CI
+**[VaultNUBAN](https://github.com/systyn-labs/vaultnuban)** is the dedicated virtual account service we built on [Nomba](https://nomba.com) for the DevCareer × Nomba Hackathon 2026, Infrastructure Track. Each customer gets a persistent NUBAN, and every inbound transfer is posted to a double-entry ledger exactly once, whether it arrives by webhook, arrives twice, or is only found later by a sweep of the Transactions API. On every push, CI drives 50 randomised transfers through duplicate deliveries and a simulated outage and checks that each one posts once and the books balance to the kobo.
 
-**The proof we care about most:** on every push, CI runs a 9-scenario reconciliation harness (`go test ./harness/...`) against an in-memory provider and ledger. The headline scenario drives **50 randomized transfers** through both delivery channels at once — a random subset delivered 2–3× to exercise duplicate-delivery idempotency, and a random "outage" subset dropped from the webhook stream and recovered by the Transactions-API sweep — asserting **every transfer posts exactly once**. Alongside it, targeted scenarios cover suspense routing (closed and unmatched accounts), reversals, and KYC tier-limit caps. Every scenario ends by asserting the double-entry invariant: Σ debits == Σ credits, to the kobo.
+Go, PostgreSQL and Redis for the service; TypeScript for the dashboard and [API docs](https://vaultnuban-docs.pages.dev).
 
 ## The team
 
-| | Focus |
+| | Role |
 |---|---|
-| [@kellslte](https://github.com/kellslte) — Max | Core service: provisioning, ledger, reconciliation, developer API |
-| [@cn-techlite](https://github.com/cn-techlite) - JP | Developer experience: docs site, OpenAPI, dashboard, test harness |
+| [@kellslte](https://github.com/kellslte) (Max) | Founder. Architecture and engineering |
+| [@cn-techlite](https://github.com/cn-techlite) (Chigozie) | Co-founder, Products. Product design and engineering |
 
 ## Why "Systyn"?
 
-Systems, tested. Our mark is two congruent interlocked blocks — rotate it 180° and it maps onto itself. That's double-entry bookkeeping made visible: every debit answered by its credit. The books always balance.
+Systems-You-Need, said as one word. Our mark is two blocks that fit together; rotate it 180° and it lands on itself. It started as a nod to double-entry bookkeeping, where every debit has its credit, and it has stayed because that is how we like systems to be: parts that fit, and nothing left over.
 
 ---
 
 <div align="center">
-<sub>Enugu, Nigeria · Built in the open · DevCareer × Nomba Hackathon 2026</sub>
+<sub>Enugu, Nigeria · hello@systynlabs.com</sub>
 </div>
